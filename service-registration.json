@@ -1,0 +1,13 @@
+{
+  "vertical": "real8",
+  "services": [
+    {
+      "service_type": "real8:valuation",
+      "telemetry_property": {
+        "slug": "valuation",
+        "name": "Real8:Valuation Telemetry"
+      },
+      "exposure": "internal"
+    }
+  ]
+}

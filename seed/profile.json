@@ -1,0 +1,28 @@
+{
+  "regressions": [
+    {
+      "prefix": "M5V2T6",
+      "model_version": 1,
+      "sale_slope": 5.5,
+      "sale_intercept": 120000.0,
+      "lease_slope": 1.2,
+      "lease_intercept": 900.0
+    },
+    {
+      "prefix": "M5V2T",
+      "model_version": 1,
+      "sale_slope": 4.8,
+      "sale_intercept": 145000.0,
+      "lease_slope": 1.1,
+      "lease_intercept": 1050.0
+    },
+    {
+      "prefix": "M5V2",
+      "model_version": 1,
+      "sale_slope": 5.1,
+      "sale_intercept": 130000.0,
+      "lease_slope": 1.15,
+      "lease_intercept": 950.0
+    }
+  ]
+}
