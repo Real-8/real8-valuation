@@ -57,7 +57,7 @@ Every table enables and forces row-level security on `env_id`; the handler sets 
 | `POST /v1/finance-settings` | `real8:valuation:appraisals:write` | Save finance settings |
 | `POST /v1/internal/schedules/run` | `real8:valuation:models:write` | Internal schedule entry point |
 
-The operator surface (`/v1/admin/ui/{page}` and the admin data routes) reads the same schema. Emitted events:
+The operator surface (`/v1/admin/ui/{*page}` and the admin data routes) reads the same schema; the page path is a wildcard so a two-segment page (`regressions/new`) resolves. Emitted events:
 
 | Event | When |
 |---|---|

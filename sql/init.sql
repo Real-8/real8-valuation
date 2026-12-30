@@ -54,16 +54,19 @@ CREATE TABLE IF NOT EXISTS valuation.finance_settings (
 
 ALTER TABLE valuation.regressions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE valuation.regressions FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS valuation_regressions_tenant ON valuation.regressions;
 CREATE POLICY valuation_regressions_tenant ON valuation.regressions
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id())
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
 ALTER TABLE valuation.appraisals ENABLE ROW LEVEL SECURITY;
 ALTER TABLE valuation.appraisals FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS valuation_appraisals_tenant ON valuation.appraisals;
 CREATE POLICY valuation_appraisals_tenant ON valuation.appraisals
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id())
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
 ALTER TABLE valuation.finance_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE valuation.finance_settings FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS valuation_finance_settings_tenant ON valuation.finance_settings;
 CREATE POLICY valuation_finance_settings_tenant ON valuation.finance_settings
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id())
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
@@ -89,10 +92,13 @@ CREATE INDEX IF NOT EXISTS idx_valuation_outbox_unrelayed
     ON valuation.outbox (created_at) WHERE relayed = false;
 ALTER TABLE valuation.outbox ENABLE ROW LEVEL SECURITY;
 ALTER TABLE valuation.outbox FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS valuation_outbox_select ON valuation.outbox;
 CREATE POLICY valuation_outbox_select ON valuation.outbox FOR SELECT
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
+DROP POLICY IF EXISTS valuation_outbox_insert ON valuation.outbox;
 CREATE POLICY valuation_outbox_insert ON valuation.outbox FOR INSERT
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
+DROP POLICY IF EXISTS valuation_outbox_update ON valuation.outbox;
 CREATE POLICY valuation_outbox_update ON valuation.outbox FOR UPDATE
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
 
@@ -129,6 +135,7 @@ CREATE INDEX IF NOT EXISTS idx_valuation_audit_journal_unpushed
     ON valuation.audit_journal (created_at) WHERE pushed = false;
 ALTER TABLE valuation.audit_journal ENABLE ROW LEVEL SECURITY;
 ALTER TABLE valuation.audit_journal FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS valuation_audit_journal_dml ON valuation.audit_journal;
 CREATE POLICY valuation_audit_journal_dml ON valuation.audit_journal
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id())
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
